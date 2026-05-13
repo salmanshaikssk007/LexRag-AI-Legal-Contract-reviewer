@@ -1,0 +1,22 @@
+[project]
+name = "lexRag-AI-Contract-reviewer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.100.0",
+    "chromadb>=1.5.9",
+    "fastapi>=0.136.1",
+    "langchain>=1.2.17",
+    "langchain-anthropic>=1.4.3",
+    "langchain-groq>=1.1.2",
+    "langchain-text-splitters>=1.1.2",
+    "pydantic>=2.13.4",
+    "pypdf>=6.10.2",
+    "pytest>=9.0.3",
+    "python-dotenv>=1.2.2",
+    "openai>=1.82.0",
+    "uvicorn>=0.46.0",
+    "jinja2>=3.1.6",
+]
