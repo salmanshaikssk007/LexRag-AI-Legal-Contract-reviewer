@@ -1,8 +1,8 @@
 # LexRAG — AI Contract Reviewer
 
-A production-grade contract intelligence system built incrementally across 10 courses. One real application — not isolated demos — that grows from a basic RAG pipeline into a fully governed, multi-agent platform.
+A production-grade contract intelligence system built incrementally across 10 sprints. One real application — not isolated demos — that grows from a basic RAG pipeline into a fully governed, multi-agent platform.
 
-**Current stage:** Course 2 — Basic RAG (Contract Q&A)
+**Current stage:** sprint 2 — Basic RAG (Contract Q&A)
 
 ---
 
@@ -10,7 +10,7 @@ A production-grade contract intelligence system built incrementally across 10 co
 
 Upload a contract. The system ingests, chunks, and embeds it. Ask natural language questions. Get answers grounded in the actual document text.
 
-By Course 10: autonomous risk classification, multi-agent legal analysis, MCP-connected real-world actions (email your lawyer, save to Drive, set calendar reminders), and a full governance stack with input/output validation, Pydantic output contracts, and LangFuse audit logging.
+By sprint 10: autonomous risk classification, multi-agent legal analysis, MCP-connected real-world actions (email your lawyer, save to Drive, set calendar reminders), and a full governance stack with input/output validation, Pydantic output contracts, and LangFuse audit logging.
 
 ---
 
@@ -39,7 +39,7 @@ model = ModelRegistry.get_model("production", "extraction", temperature=0.3)
 
 `ModelParams` (Pydantic) validates all params before the model is constructed. Call-site `**overrides` win over task defaults.
 
-### Evaluation Pipeline (Course 1 — Complete)
+### Evaluation Pipeline (sprint 1 — Complete)
 
 Before building RAG, a prompt evaluation harness was built to test contract generation quality. It demonstrates the same patterns the full pipeline will use.
 
@@ -58,7 +58,7 @@ All LLM output is validated against Pydantic schemas before use:
 
 LangChain chains follow a single pattern throughout: `PROMPT_TEMPLATE | model | JsonOutputParser`.
 
-### Ingest Pipeline (Course 2 — In Progress)
+### Ingest Pipeline (sprint 2 — In Progress)
 
 ```
 PDF → parser.py (pypdf) → chunker.py (RecursiveCharacterTextSplitter)
@@ -68,17 +68,17 @@ PDF → parser.py (pypdf) → chunker.py (RecursiveCharacterTextSplitter)
 
 Chunking strategy: 512 tokens, 50-token overlap, recursive character splitting. Metadata per chunk: `source_file`, `page_number`, `chunk_index`.
 
-### Planned Architecture (Courses 3–10)
+### Planned Architecture (sprints 3–10)
 
 ```
 contract-reviewer/
-├── core/pipeline.py          # governance pipeline (Course 10)
-├── agents/                   # reader · risk · research · advisor (Courses 6–8)
-├── retrieval/                # ingest · embed · hybrid_search · reranker (Courses 2–4)
-├── multimodal/vision.py      # OCR + image extraction (Course 5)
-├── guardrails/               # NeMo · Guardrails AI · Pydantic contracts (Course 10)
-├── mcp/tools.py              # Gmail · Calendar · Drive connections (Course 9)
-└── observability/langfuse.py # tracing + audit logging (Course 10)
+├── core/pipeline.py          # governance pipeline (sprint 10)
+├── agents/                   # reader · risk · research · advisor (sprints 6–8)
+├── retrieval/                # ingest · embed · hybrid_search · reranker (sprints 2–4)
+├── multimodal/vision.py      # OCR + image extraction (sprint 5)
+├── guardrails/               # NeMo · Guardrails AI · Pydantic contracts (sprint 10)
+├── mcp/tools.py              # Gmail · Calendar · Drive connections (sprint 9)
+└── observability/langfuse.py # tracing + audit logging (sprint 10)
 ```
 
 ---
@@ -87,18 +87,18 @@ contract-reviewer/
 
 | Layer | Technology | Stage |
 |---|---|---|
-| API | FastAPI + uvicorn | Course 2 |
-| Embeddings | OpenAI `text-embedding-3-small` | Course 2 |
-| Vector DB | ChromaDB → Pinecone | Courses 2–3 |
-| Hybrid Search | BM25 + semantic | Course 4 |
-| Reranking | Cross-encoder | Course 4 |
-| Vision / OCR | GPT-4o vision | Course 5 |
-| Agent framework | LangChain | Course 6 |
-| Orchestration | LangGraph | Course 7 |
-| Multi-agent | CrewAI | Course 8 |
-| External tools | MCP servers | Course 9 |
-| Rails | NeMo Guardrails + Guardrails AI | Course 10 |
-| Observability | LangFuse | Course 10 |
+| API | FastAPI + uvicorn | sprint 2 |
+| Embeddings | OpenAI `text-embedding-3-small` | sprint 2 |
+| Vector DB | ChromaDB → Pinecone | sprints 2–3 |
+| Hybrid Search | BM25 + semantic | sprint 4 |
+| Reranking | Cross-encoder | sprint 4 |
+| Vision / OCR | GPT-4o vision | sprint 5 |
+| Agent framework | LangChain | sprint 6 |
+| Orchestration | LangGraph | sprint 7 |
+| Multi-agent | CrewAI | sprint 8 |
+| External tools | MCP servers | sprint 9 |
+| Rails | NeMo Guardrails + Guardrails AI | sprint 10 |
+| Observability | LangFuse | sprint 10 |
 
 ---
 
@@ -135,10 +135,10 @@ CHROMA_PERSIST_DIR=./data/chroma
 ## Running
 
 ```bash
-# Run the prompt evaluation pipeline (Course 1 output)
+# Run the prompt evaluation pipeline (sprint 1 output)
 uv run python main.py
 
-# Start the FastAPI server (Course 2 — once ingest is complete)
+# Start the FastAPI server (sprint 2 — once ingest is complete)
 uv run uvicorn main:app --reload
 
 # Tests
@@ -148,7 +148,7 @@ uv run pytest tests/test_file.py::test_name -v
 
 ---
 
-## Course Progress
+## sprint Progress
 
 | # | Topic | Status |
 |---|---|---|

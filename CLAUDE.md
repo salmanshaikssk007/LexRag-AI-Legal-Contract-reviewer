@@ -8,13 +8,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Project Is
 
-A production-grade AI contract reviewer built incrementally across 10 courses.
+A production-grade AI contract reviewer built incrementally across 10 sprints.
 One real application that grows smarter with every stage — not isolated demos.
 
 The system reads contracts, flags risks, explains rights, and recommends actions.
 It is governed, audited, and production-ready by the final stage.
 
-Current stage: **Course 2 — Basic RAG (Contract Q&A)**
+Current stage: **sprint 2 — Basic RAG (Contract Q&A)**
 
 ---
 
@@ -52,7 +52,7 @@ These are decided. Do not suggest alternatives unless I explicitly ask.
 | Backend | `FastAPI` + `uvicorn` | Async endpoints only |
 | Embeddings | OpenAI `text-embedding-3-small` | Requires `OPENAI_API_KEY` and `langchain-openai` package |
 | Vector DB (now) | `ChromaDB` | Local, embedded, no server needed |
-| Vector DB (prod) | `Pinecone` | Swap in at Course 3 |
+| Vector DB (prod) | `Pinecone` | Swap in at sprint 3 |
 | LLM API (dev) | Groq — free tier | `ENV=development` in `.env` |
 | LLM API (prod) | Anthropic Claude | `ENV=production` in `.env` |
 | Python version | 3.12+ | Use modern typing syntax |
@@ -115,7 +115,7 @@ schemas/
     __init__.py                    # exports ContractOutput, EvalOutput
 ```
 
-The `ingest/` directory does not exist yet. It is the next thing to build for Course 2.
+The `ingest/` directory does not exist yet. It is the next thing to build for sprint 2.
 
 ### How the pieces connect
 
@@ -142,7 +142,7 @@ Dataset generation and evaluation both run with `concurrent.futures.ThreadPoolEx
 | `schemas/contract_output.py:5` | `compnay_name` — typo, should be `company_name` |
 | `main.py:35 vs 43` | `generate_dataset` writes to `docs/dataset.json` but `run_evaluation` reads from `dataset.json` — `docs/` directory does not exist, first run will crash |
 | `config.py:55` | `get_model()` return type annotated as `-> dict` but returns a LangChain chat model |
-| `pyproject.toml` | `langchain-openai` missing — needed for `OpenAIEmbeddings` in Course 2 ingest |
+| `pyproject.toml` | `langchain-openai` missing — needed for `OpenAIEmbeddings` in sprint 2 ingest |
 
 ---
 
@@ -158,21 +158,21 @@ GROQ_API_KEY=                # needed when ENV=development (free at console.groq
 
 # Vector DB
 CHROMA_PERSIST_DIR=./data/chroma
-PINECONE_API_KEY=            # not needed until Course 3
-PINECONE_ENVIRONMENT=        # not needed until Course 3
+PINECONE_API_KEY=            # not needed until sprint 3
+PINECONE_ENVIRONMENT=        # not needed until sprint 3
 
 # Embeddings
 OPENAI_API_KEY=              # needed for embeddings (text-embedding-3-small)
 OPENAI_EMBEDDING_MODEL=text-embedding-3-small
 
 # Observability
-LANGFUSE_SECRET_KEY=         # not needed until Course 10
-LANGFUSE_PUBLIC_KEY=         # not needed until Course 10
+LANGFUSE_SECRET_KEY=         # not needed until sprint 10
+LANGFUSE_PUBLIC_KEY=         # not needed until sprint 10
 ```
 
 ---
 
-## What We Are Building Right Now — Course 2
+## What We Are Building Right Now — sprint 2
 
 **Goal:** Basic contract Q&A via RAG
 
@@ -187,7 +187,7 @@ The user uploads a contract PDF. The system:
 
 Nothing more. No agents. No risk analysis. No governance yet.
 
-### Course 2 Definition of Done
+### sprint 2 Definition of Done
 - [ ] PDF ingestion working
 - [ ] Chunking strategy decided and implemented
 - [ ] OpenAI embeddings generating correctly (`text-embedding-3-small`)
@@ -205,7 +205,7 @@ Nothing more. No agents. No risk analysis. No governance yet.
 - Method: **recursive character splitting** (respects paragraph and sentence boundaries)
 - Metadata stored per chunk: `source_file`, `page_number`, `chunk_index`
 
-Bad chunking = bad retrieval = hallucinations. This will be revisited in Course 4 when we add hybrid search.
+Bad chunking = bad retrieval = hallucinations. This will be revisited in sprint 4 when we add hybrid search.
 
 ---
 
@@ -238,16 +238,16 @@ Build the current stage cleanly. Abstractions that anticipate future changes are
 
 - Question my decisions before implementing them
 - If you see a better approach, say so — don't just comply
-- Point out what will break in future courses if I build something a certain way
+- Point out what will break in future sprints if I build something a certain way
 - Suggest the next thinking step, not just the next line of code
-- Keep the scope locked to the current course unless I explicitly say otherwise
+- Keep the scope locked to the current sprint unless I explicitly say otherwise
 - If I ask for something that contradicts this file, flag it
 
 ---
 
-## Course Progress
+## sprint Progress
 
-| Course | Topic | Status |
+| sprint | Topic | Status |
 |---|---|---|
 | 1 | Foundations | ✅ Complete |
 | 2 | Build RAG Applications: Get Started | 🔄 In Progress |
@@ -260,7 +260,7 @@ Build the current stage cleanly. Abstractions that anticipate future changes are
 | 9 | Build AI Agents using MCP | ⬜ Not started |
 | 10 | RAG and Agentic AI Capstone | ⬜ Not started |
 
-Update status here as courses complete.
+Update status here as sprints complete.
 
 ---
 
